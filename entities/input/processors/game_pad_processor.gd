@@ -30,3 +30,8 @@ func get_look_at() -> Vector2:
 		_last_point_position = stick_input
 	# we return the last input value
 	return _last_point_position
+
+
+## true while the shoot input is held
+func is_shot_pressed() -> bool:
+	return Input.is_action_pressed(_FIRE_PRIMARY_ACTION)

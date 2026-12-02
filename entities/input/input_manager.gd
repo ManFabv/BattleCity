@@ -2,7 +2,7 @@ class_name InputManager
 extends Node
 
 ## the kind of controller the player used last; NOT_SET until the first one is chosen
-enum InputType { KEYBOARD_MOUSE, GAMEPAD, NOT_SET }
+enum InputType { KEYBOARD_MOUSE, GAMEPAD, TOUCHSCREEN, NOT_SET }
 
 @export_group("Events")
 ## event announcing that the active controller type changed
@@ -19,6 +19,8 @@ enum InputType { KEYBOARD_MOUSE, GAMEPAD, NOT_SET }
 @export var _keyboard_mouse_processor : KeyboardAndMouseProcessor
 ## processor used while the player plays with a gamepad
 @export var _game_pad_processor : GamePadProcessor
+## processor used while the player plays with a touchscreen
+@export var _touch_screen_processor : TouchScreenProcessor
 
 ## the controller type the player used last
 var _last_input : InputType = InputType.NOT_SET
@@ -26,10 +28,9 @@ var _last_input : InputType = InputType.NOT_SET
 var _current_input_processor : InputInterface
 
 
-## we start with keyboard and mouse and listen to gamepads being connected
+## we start with the platform's default input and listen to gamepads being connected
 func _ready() -> void:
-	# by default we use keyboard and mouse
-	_change_input_type(InputType.KEYBOARD_MOUSE)
+	_change_input_type(_get_default_input_type())
 	# we switch the controller type when a gamepad is connected or disconnected
 	Input.joy_connection_changed.connect(_on_input_joy_connection_changed)
 
@@ -41,6 +42,8 @@ func _input(event: InputEvent) -> void:
 	# if it's mouse or keyboard used
 	if event is InputEventMouseMotion or event is InputEventMouseButton or event is InputEventKey:
 		_change_input_type(InputType.KEYBOARD_MOUSE)
+	elif (event is InputEventScreenTouch or event is InputEventScreenDrag) and _supports_touchscreen_input():
+		_change_input_type(InputType.TOUCHSCREEN)
 	# a pressed gamepad button is always intentional
 	elif event is InputEventJoypadButton:
 		_change_input_type(InputType.GAMEPAD)
@@ -79,10 +82,12 @@ func _change_input_type(new_input_type: InputType) -> void:
 			_current_input_processor = _game_pad_processor
 		InputType.KEYBOARD_MOUSE:
 			_current_input_processor = _keyboard_mouse_processor
+		InputType.TOUCHSCREEN:
+			_current_input_processor = _touch_screen_processor
 	# we call the method for start using this input type
 	_current_input_processor.enter_input_type()
 	# TODO: the HUD will listen to swap the button icons and the cursor
-	_on_input_type_changed.emit()
+	_on_input_type_changed.emit(_last_input)
 
 
 ## a connected gamepad becomes the active controller, a disconnected one gives it back to keyboard and mouse
@@ -90,4 +95,14 @@ func _on_input_joy_connection_changed(_device_id: int, connected: bool) -> void:
 	if connected:
 		_change_input_type(InputType.GAMEPAD)
 	else:
-		_change_input_type(InputType.KEYBOARD_MOUSE)
+		_change_input_type(_get_default_input_type())
+
+
+func _get_default_input_type() -> InputType:
+	if _supports_touchscreen_input():
+		return InputType.TOUCHSCREEN
+	return InputType.KEYBOARD_MOUSE
+
+
+func _supports_touchscreen_input() -> bool:
+	return OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()

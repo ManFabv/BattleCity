@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://cv7jsjg3msy73" path="res://entities/input/processors/keyboard_mouse_processor.gd" id="10_t6wpt"]
 [ext_resource type="Script" uid="uid://e6st5wy2v3s6" path="res://entities/input/processors/game_pad_processor.gd" id="11_g2a7d"]
 [ext_resource type="PackedScene" uid="uid://b7k2naxq4ndvh" path="res://entities/weapon/projectile/player_level_2_projectile.tscn" id="11_player_level_2_projectile"]
+[ext_resource type="Script" uid="uid://d2gkfve7ph7tq" path="res://entities/input/processors/touch_screen_processor.gd" id="12_touch_screen_processor"]
 [ext_resource type="Resource" uid="uid://d4jcpakwh7ul7" path="res://core/event_bus/events/on_tank_shield_picked_up.tres" id="ev_on_tank_shield_picked_up"]
 [ext_resource type="Resource" uid="uid://bdqrnuhmfenp6" path="res://core/game_progress/game_progress.tres" id="game_progress"]
 [ext_resource type="Resource" uid="uid://djlo04ybhx8qw" path="res://core/event_bus/events/on_star_picked_up.tres" id="on_star_picked_up"]
@@ -99,9 +100,10 @@ _owner_controllable_entity = NodePath("..")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.357062, -0.23291)
 _on_upgrade_picked_up = ExtResource("ev_on_tank_shield_picked_up")
 
-[node name="InputManager" parent="." index="8" unique_id=439727135 node_paths=PackedStringArray("_keyboard_mouse_processor", "_game_pad_processor") instance=ExtResource("4_qg7t1")]
+[node name="InputManager" parent="." index="8" unique_id=439727135 node_paths=PackedStringArray("_keyboard_mouse_processor", "_game_pad_processor", "_touch_screen_processor") instance=ExtResource("4_qg7t1")]
 _keyboard_mouse_processor = NodePath("KeyboardMouseProcessor")
 _game_pad_processor = NodePath("GamePadProcessor")
+_touch_screen_processor = NodePath("TouchScreenProcessor")
 
 [node name="KeyboardMouseProcessor" type="Node" parent="InputManager" index="0" unique_id=740792287 node_paths=PackedStringArray("_player")]
 script = ExtResource("10_t6wpt")
@@ -109,5 +111,8 @@ _player = NodePath("../..")
 
 [node name="GamePadProcessor" type="Node" parent="InputManager" index="1" unique_id=904701735]
 script = ExtResource("11_g2a7d")
+
+[node name="TouchScreenProcessor" type="Node" parent="InputManager" index="2" unique_id=1593990968]
+script = ExtResource("12_touch_screen_processor")
 
 [editable path="InputManager"]

@@ -1,5 +1,5 @@
 class_name LoadingScreen
-extends CanvasLayer
+extends Control
 ## full screen cover the SceneManager shows while it swaps scenes: it fades to black with the loading text and fades back
 
 @export_group("References")
