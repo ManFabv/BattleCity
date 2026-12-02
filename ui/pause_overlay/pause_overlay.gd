@@ -1,5 +1,5 @@
 class_name PauseOverlay
-extends CanvasLayer
+extends Control
 ## pause menu the SceneManager shows over a paused level; Always, so its buttons work while the tree is paused
 
 @export_group("References")
