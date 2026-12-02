@@ -33,4 +33,5 @@ func get_look_at() -> Vector2:
 
 ## true while the shoot input is held
 func is_shot_pressed() -> bool:
-	return Input.is_action_pressed(_FIRE_PRIMARY_ACTION)
+	push_error("is_shot_pressed() should be implemented on inherited classes")
+	return false

@@ -4,13 +4,13 @@
 
 [node name="LoadingScreen" type="Control" unique_id=1831655117 node_paths=PackedStringArray("_cover")]
 process_mode = 3
+z_index = 100
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-z_index = 100
 script = ExtResource("1_loading_screen")
 _cover = NodePath("Cover")
 
@@ -39,7 +39,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 32
 text = "Cargando..."
 horizontal_alignment = 1

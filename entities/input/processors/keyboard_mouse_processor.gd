@@ -45,3 +45,8 @@ func get_look_at() -> Vector2:
 		var relative_aim_point : Vector3 = (aim_point as Vector3) - _player.global_position
 		look_at = Vector2(relative_aim_point.x, relative_aim_point.z)
 	return look_at
+
+
+## true while the shoot input is held
+func is_shot_pressed() -> bool:
+	return Input.is_action_pressed(_FIRE_PRIMARY_ACTION)
