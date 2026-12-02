@@ -21,10 +21,11 @@ _enemies_label = NodePath("MarginContainer/HBoxContainer/EnemiesLabel")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=495632338]
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = 15
 anchor_right = 1.0
-offset_bottom = 56.0
+anchor_bottom = 1.0
 grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("2_ui_theme")
 theme_override_constants/margin_left = 24
@@ -33,19 +34,53 @@ theme_override_constants/margin_right = 24
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1106177110]
 layout_mode = 2
+size_flags_vertical = 0
 mouse_filter = 2
 theme_override_constants/separation = 48
 
 [node name="LivesLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1222221531]
 layout_mode = 2
-mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 text = "Vidas: 0"
 
 [node name="EnemiesLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=374786033]
 layout_mode = 2
-mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 text = "Enemigos: 0"
+
+[node name="MoveVirtualJoystick" type="VirtualJoystick" parent="." unique_id=256488886]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -324.0
+offset_right = 324.0
+offset_bottom = -24.0
+grow_vertical = 0
+joystick_mode = 1
+action_left = &"move_left_p1"
+action_right = &"move_right_p1"
+action_up = &"move_up_p1"
+action_down = &"move_down_p1"
+
+[node name="AimVirtualJoystick" type="VirtualJoystick" parent="." unique_id=2111926639]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -324.0
+offset_top = -324.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+joystick_mode = 1
+action_left = &"look_left_p1"
+action_right = &"look_right_p1"
+action_up = &"look_up_p1"
+action_down = &"look_down_p1"
