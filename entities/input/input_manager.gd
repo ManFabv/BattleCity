@@ -87,7 +87,7 @@ func _change_input_type(new_input_type: InputType) -> void:
 	# we call the method for start using this input type
 	_current_input_processor.enter_input_type()
 	# TODO: the HUD will listen to swap the button icons and the cursor
-	_on_input_type_changed.emit()
+	_on_input_type_changed.emit(_last_input)
 
 
 ## a connected gamepad becomes the active controller, a disconnected one gives it back to keyboard and mouse

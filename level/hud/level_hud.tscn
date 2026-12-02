@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cuhrswcebr2iq"]
 
 [ext_resource type="Script" uid="uid://clxc43svews3f" path="res://level/hud/level_hud.gd" id="1_level_hud"]
+[ext_resource type="Resource" uid="uid://bhxm65v2pfaoq" path="res://core/event_bus/events/on_input_type_changed.tres" id="2_pcy6y"]
 [ext_resource type="Theme" uid="uid://d67r1tiiaiyt" path="res://ui/theme/ui_theme.tres" id="2_ui_theme"]
 [ext_resource type="Resource" uid="uid://8x3f4f6c0ud4" path="res://core/event_bus/events/on_player_lives_changed.tres" id="3_on_player_lives_changed"]
 [ext_resource type="Resource" uid="uid://wnehlutj6tvm" path="res://core/event_bus/events/on_enemies_remaining_changed.tres" id="4_on_enemies_remaining_changed"]
@@ -14,6 +15,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_level_hud")
+_on_input_type_changed = ExtResource("2_pcy6y")
 _on_player_lives_changed = ExtResource("3_on_player_lives_changed")
 _on_enemies_remaining_changed = ExtResource("4_on_enemies_remaining_changed")
 _lives_label = NodePath("MarginContainer/HBoxContainer/LivesLabel")
@@ -51,6 +53,7 @@ theme_override_constants/outline_size = 6
 text = "Enemigos: 0"
 
 [node name="MoveVirtualJoystick" type="VirtualJoystick" parent="." unique_id=256488886]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -67,6 +70,7 @@ action_up = &"move_up_p1"
 action_down = &"move_down_p1"
 
 [node name="AimVirtualJoystick" type="VirtualJoystick" parent="." unique_id=2111926639]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
