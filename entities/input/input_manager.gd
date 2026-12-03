@@ -4,6 +4,11 @@ extends Node
 ## the kind of controller the player used last; NOT_SET until the first one is chosen
 enum InputType { KEYBOARD_MOUSE, GAMEPAD, TOUCHSCREEN, NOT_SET }
 
+const _TOUCHSCREEN_FEATURE : StringName = &"touchscreen"
+const _KEYBOARD_MOUSE_FEATURE : StringName = &"keyboard_mouse"
+const _CONSOLE_FEATURE : StringName = &"console"
+const _MOBILE_FEATURE : StringName = &"mobile"
+
 @export_group("Events")
 ## event announcing that the active controller type changed
 @export var _on_input_type_changed : BaseEvent
@@ -101,8 +106,17 @@ func _on_input_joy_connection_changed(_device_id: int, connected: bool) -> void:
 func _get_default_input_type() -> InputType:
 	if _supports_touchscreen_input():
 		return InputType.TOUCHSCREEN
+	elif _is_console():
+		return InputType.GAMEPAD
 	return InputType.KEYBOARD_MOUSE
 
 
 func _supports_touchscreen_input() -> bool:
-	return OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
+	if OS.has_feature(_TOUCHSCREEN_FEATURE):
+		return true
+	# fallback
+	return OS.has_feature(_MOBILE_FEATURE) or DisplayServer.is_touchscreen_available()
+
+
+func _is_console() -> bool:
+	return OS.has_feature(_CONSOLE_FEATURE)
