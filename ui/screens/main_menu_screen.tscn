@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://diu87ed3ml1vy"]
 
 [ext_resource type="Script" uid="uid://c8hxx5a8sy4i6" path="res://ui/event_button/event_button.gd" id="1_event_button"]
-[ext_resource type="Theme" uid="uid://d67r1tiiaiyt" path="res://ui/theme/ui_theme.tres" id="2_ui_theme"]
 [ext_resource type="Resource" uid="uid://csk6hwlftff3c" path="res://core/event_bus/events/on_play_pressed.tres" id="4_on_play_pressed"]
 [ext_resource type="Resource" uid="uid://c0np261be3asn" path="res://core/event_bus/events/on_quit_pressed.tres" id="5_on_quit_pressed"]
 [ext_resource type="Script" uid="uid://e0uxniw6od58" path="res://ui/screens/main_menu_screen.gd" id="6_main_menu_screen"]
@@ -17,7 +16,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_ui_theme")
 script = ExtResource("6_main_menu_screen")
 _game_progress = ExtResource("7_game_progress")
 _continue_button = NodePath("CenterContainer/PanelContainer/VBoxContainer/ContinueButton")
@@ -45,11 +43,9 @@ layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=132773691]
 layout_mode = 2
-theme_override_constants/separation = 16
 
 [node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=902959237]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.84, 0.3, 1)
 theme_override_font_sizes/font_size = 64
 text = "BATTLE CITY"
 horizontal_alignment = 1
@@ -67,6 +63,7 @@ layout_mode = 2
 [node name="ContinueButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1873312406]
 custom_minimum_size = Vector2(320, 52)
 layout_mode = 2
+theme_override_font_sizes/font_size = 28
 text = "Continuar"
 script = ExtResource("1_event_button")
 _on_pressed = ExtResource("8_on_continue_pressed")
@@ -74,6 +71,7 @@ _on_pressed = ExtResource("8_on_continue_pressed")
 [node name="PlayButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=207243499]
 custom_minimum_size = Vector2(320, 52)
 layout_mode = 2
+theme_override_font_sizes/font_size = 28
 text = "Nueva partida"
 script = ExtResource("1_event_button")
 _on_pressed = ExtResource("4_on_play_pressed")
@@ -81,6 +79,7 @@ _on_pressed = ExtResource("4_on_play_pressed")
 [node name="OptionsButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1873312407]
 custom_minimum_size = Vector2(320, 52)
 layout_mode = 2
+theme_override_font_sizes/font_size = 28
 text = "Opciones"
 script = ExtResource("1_event_button")
 _on_pressed = ExtResource("9_on_options_pressed")
@@ -88,6 +87,7 @@ _on_pressed = ExtResource("9_on_options_pressed")
 [node name="QuitButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=269207395]
 custom_minimum_size = Vector2(320, 52)
 layout_mode = 2
+theme_override_font_sizes/font_size = 28
 text = "Salir"
 script = ExtResource("1_event_button")
 _on_pressed = ExtResource("5_on_quit_pressed")

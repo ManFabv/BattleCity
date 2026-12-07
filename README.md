@@ -20,6 +20,7 @@ El jugador controla un tanque que cuenta con la posibilidad de disparar para eli
 
 Comportamiento:
 * El tanque se mueve en cualquier direccion y apunta de forma independiente (twin stick): con el mouse o con el stick derecho. *(Cambio respecto al GDD evaluado: el original movia en 4 direcciones.)*
+* La interfaz usa una resolucion base de 1920 x 1080, escala con `canvas_items` y se expande con `expand` para adaptarse a distintas resoluciones y proporciones. La ventana inicial usa 1280 x 720 para ajustarse a pantallas menores.
 
 Vidas:
 * El tanque del jugador cuenta con una cantidad limitada de *"vidas o intentos"*
