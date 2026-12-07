@@ -104,10 +104,10 @@ func _on_input_joy_connection_changed(_device_id: int, connected: bool) -> void:
 
 
 func _get_default_input_type() -> InputType:
-	if _supports_touchscreen_input():
-		return InputType.TOUCHSCREEN
-	elif _is_console():
+	if _is_console() or not Input.get_connected_joypads().is_empty():
 		return InputType.GAMEPAD
+	elif OS.has_feature(_MOBILE_FEATURE):
+		return InputType.TOUCHSCREEN
 	return InputType.KEYBOARD_MOUSE
 
 

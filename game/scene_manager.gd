@@ -40,6 +40,8 @@ const _OPEN_UI_MENU_ACTION : StringName = &"open_ui_menu"
 @export var _on_restart_pressed : BaseEvent
 ## event emitted by the resume button of the pause menu, we resume the level
 @export var _on_resume_pressed : BaseEvent
+## event emitted by the pause input or touchscreen button
+@export var _on_pause_pressed : BaseEvent
 ## event emitted by the menu buttons, we show the main menu
 @export var _on_menu_pressed : BaseEvent
 ## event emitted by the quit button, we close the game
@@ -68,6 +70,7 @@ func _ready() -> void:
 	_on_options_pressed.subscribe(_on_options_pressed_handler, tree_exited)
 	_on_restart_pressed.subscribe(_on_restart_pressed_handler, tree_exited)
 	_on_resume_pressed.subscribe(_on_resume_pressed_handler, tree_exited)
+	_on_pause_pressed.subscribe(_on_pause_pressed_handler, tree_exited)
 	_on_menu_pressed.subscribe(_on_menu_pressed_handler, tree_exited)
 	_on_quit_pressed.subscribe(_on_quit_pressed_handler, tree_exited)
 	# the game starts at the main menu
@@ -81,8 +84,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _is_level_shown and not _is_changing_scene and event.is_action_pressed(_OPEN_UI_MENU_ACTION, false):
 		# we consume the event so no other node handles it
 		get_viewport().set_input_as_handled()
-		# the same input opens and closes the pause menu
-		_set_level_paused(not get_tree().paused)
+		# keyboard, gamepad and the touchscreen button use the same pause event
+		_on_pause_pressed.emit()
 
 
 ## pauses or resumes the level and opens or closes the pause menu with it
@@ -192,6 +195,12 @@ func _on_restart_pressed_handler(_event_context: Variant = null) -> void:
 ## the player resumes the paused level
 func _on_resume_pressed_handler(_event_context: Variant = null) -> void:
 	_set_level_paused(false)
+
+
+## the pause input or touchscreen button toggles pause while a level is active
+func _on_pause_pressed_handler(_event_context: Variant = null) -> void:
+	if _is_level_shown and not _is_changing_scene:
+		_set_level_paused(not get_tree().paused)
 
 
 ## the player goes back to the main menu

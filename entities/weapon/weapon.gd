@@ -21,12 +21,13 @@ var _weapon_color : Color = Color.WHITE
 ## cooldown between shots, restarted manually on every shot
 var _fire_rate_timer : CustomTimer
 ## true once the cooldown elapsed, so the next shot is allowed
-var _is_fire_rate_ready : bool = true
+var _is_fire_rate_ready : bool = false
 
 
-## we request the cooldown once, not started so the first shot is allowed right away; it is cleaned up with this weapon
+## we start the cooldown on spawn so the first shot waits for its fire rate; it is cleaned up with this weapon
 func _ready() -> void:
 	_fire_rate_timer = _timer_manager.create_manual(_weapon_config.fire_rate_seconds, _on_fire_rate_timer_timeout, tree_exited)
+	_fire_rate_timer.start()
 
 
 ## we cache the config every shot reads from; called before the weapon enters the tree
