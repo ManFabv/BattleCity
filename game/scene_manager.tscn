@@ -20,6 +20,7 @@
 [ext_resource type="Resource" uid="uid://bdqrnuhmfenp6" path="res://core/game_progress/game_progress.tres" id="18_game_progress"]
 [ext_resource type="Resource" uid="uid://dncdcdy1vqjb" path="res://core/event_bus/events/on_continue_pressed.tres" id="19_on_continue_pressed"]
 [ext_resource type="Resource" uid="uid://dpxl0e7spya4j" path="res://core/event_bus/events/on_options_pressed.tres" id="20_on_options_pressed"]
+[ext_resource type="Resource" path="res://core/event_bus/events/on_pause_pressed.tres" id="21_on_pause_pressed"]
 
 [node name="SceneManager" type="Node" unique_id=1846203417 node_paths=PackedStringArray("_loading_screen", "_pause_overlay")]
 process_mode = 3
@@ -39,6 +40,7 @@ _on_continue_pressed = ExtResource("19_on_continue_pressed")
 _on_options_pressed = ExtResource("20_on_options_pressed")
 _on_restart_pressed = ExtResource("9_on_restart_pressed")
 _on_resume_pressed = ExtResource("14_on_resume_pressed")
+_on_pause_pressed = ExtResource("21_on_pause_pressed")
 _on_menu_pressed = ExtResource("10_on_menu_pressed")
 _on_quit_pressed = ExtResource("11_on_quit_pressed")
 

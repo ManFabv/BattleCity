@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://cuhrswcebr2iq"]
 
 [ext_resource type="Script" uid="uid://clxc43svews3f" path="res://level/hud/level_hud.gd" id="1_level_hud"]
+[ext_resource type="Script" uid="uid://c8hxx5a8sy4i6" path="res://ui/event_button/event_button.gd" id="2_event_button"]
 [ext_resource type="Resource" uid="uid://bhxm65v2pfaoq" path="res://core/event_bus/events/on_input_type_changed.tres" id="2_pcy6y"]
 [ext_resource type="Theme" uid="uid://d67r1tiiaiyt" path="res://ui/theme/ui_theme.tres" id="2_ui_theme"]
+[ext_resource type="Resource" uid="uid://b28ctwg626qch" path="res://core/event_bus/events/on_pause_pressed.tres" id="3_on_pause_pressed"]
 [ext_resource type="Resource" uid="uid://8x3f4f6c0ud4" path="res://core/event_bus/events/on_player_lives_changed.tres" id="3_on_player_lives_changed"]
 [ext_resource type="Resource" uid="uid://wnehlutj6tvm" path="res://core/event_bus/events/on_enemies_remaining_changed.tres" id="4_on_enemies_remaining_changed"]
 
-[node name="LevelHud" type="Control" unique_id=1680417393 node_paths=PackedStringArray("_lives_label", "_enemies_label")]
+[node name="LevelHud" type="Control" unique_id=1680417393 node_paths=PackedStringArray("_lives_label", "_enemies_label", "_pause_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,6 +22,7 @@ _on_player_lives_changed = ExtResource("3_on_player_lives_changed")
 _on_enemies_remaining_changed = ExtResource("4_on_enemies_remaining_changed")
 _lives_label = NodePath("MarginContainer/HBoxContainer/LivesLabel")
 _enemies_label = NodePath("MarginContainer/HBoxContainer/EnemiesLabel")
+_pause_button = NodePath("PauseButton")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=495632338]
 layout_mode = 1
@@ -51,6 +54,21 @@ layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 text = "Enemigos: 0"
+
+[node name="PauseButton" type="Button" parent="." unique_id=374786034]
+custom_minimum_size = Vector2(144, 64)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -168.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = 80.0
+grow_horizontal = 0
+text = "Pausa"
+script = ExtResource("2_event_button")
+_on_pressed = ExtResource("3_on_pause_pressed")
 
 [node name="MoveVirtualJoystick" type="VirtualJoystick" parent="." unique_id=256488886]
 unique_name_in_owner = true
