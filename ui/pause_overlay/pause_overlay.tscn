@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://jdkne86ry6jv"]
 
 [ext_resource type="Script" uid="uid://c8hxx5a8sy4i6" path="res://ui/event_button/event_button.gd" id="1_event_button"]
-[ext_resource type="Theme" uid="uid://d67r1tiiaiyt" path="res://ui/theme/ui_theme.tres" id="2_ui_theme"]
 [ext_resource type="Script" uid="uid://4p0r1fg6832e" path="res://ui/pause_overlay/pause_overlay.gd" id="3_pause_overlay"]
 [ext_resource type="Resource" uid="uid://p0nnspjpeli2" path="res://core/event_bus/events/on_resume_pressed.tres" id="4_on_resume_pressed"]
 [ext_resource type="Resource" uid="uid://br52hwmqfa2ya" path="res://core/event_bus/events/on_restart_pressed.tres" id="5_on_restart_pressed"]
@@ -29,7 +28,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme = ExtResource("2_ui_theme")
 
 [node name="Background" type="ColorRect" parent="Root" unique_id=248039989]
 layout_mode = 1
@@ -57,11 +55,9 @@ mouse_filter = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="Root/CenterContainer/PanelContainer" unique_id=179609243]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 16
 
 [node name="TitleLabel" type="Label" parent="Root/CenterContainer/PanelContainer/VBoxContainer" unique_id=1121288370]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.84, 0.3, 1)
 theme_override_font_sizes/font_size = 64
 text = "PAUSA"
 horizontal_alignment = 1
@@ -74,6 +70,7 @@ mouse_filter = 2
 [node name="ResumeButton" type="Button" parent="Root/CenterContainer/PanelContainer/VBoxContainer" unique_id=166975410]
 custom_minimum_size = Vector2(320, 52)
 layout_mode = 2
+theme_override_font_sizes/font_size = 28
 text = "Continuar"
 script = ExtResource("1_event_button")
 _on_pressed = ExtResource("4_on_resume_pressed")
@@ -81,6 +78,7 @@ _on_pressed = ExtResource("4_on_resume_pressed")
 [node name="RestartButton" type="Button" parent="Root/CenterContainer/PanelContainer/VBoxContainer" unique_id=1484633558]
 custom_minimum_size = Vector2(320, 52)
 layout_mode = 2
+theme_override_font_sizes/font_size = 28
 text = "Reiniciar nivel"
 script = ExtResource("1_event_button")
 _on_pressed = ExtResource("5_on_restart_pressed")
@@ -88,6 +86,7 @@ _on_pressed = ExtResource("5_on_restart_pressed")
 [node name="MenuButton" type="Button" parent="Root/CenterContainer/PanelContainer/VBoxContainer" unique_id=786384515]
 custom_minimum_size = Vector2(320, 52)
 layout_mode = 2
+theme_override_font_sizes/font_size = 28
 text = "Menú"
 script = ExtResource("1_event_button")
 _on_pressed = ExtResource("6_on_menu_pressed")
@@ -95,6 +94,7 @@ _on_pressed = ExtResource("6_on_menu_pressed")
 [node name="QuitButton" type="Button" parent="Root/CenterContainer/PanelContainer/VBoxContainer" unique_id=1676129291]
 custom_minimum_size = Vector2(320, 52)
 layout_mode = 2
+theme_override_font_sizes/font_size = 28
 text = "Salir del juego"
 script = ExtResource("1_event_button")
 _on_pressed = ExtResource("7_on_quit_pressed")
