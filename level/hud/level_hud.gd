@@ -1,5 +1,5 @@
 class_name LevelHud
-extends Control
+extends MarginContainer
 ## shows the lives the player has left and the enemies left to eliminate; it only listens to events that already carry the values
 
 @export_group("Events")

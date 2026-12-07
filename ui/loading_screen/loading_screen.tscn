@@ -2,19 +2,21 @@
 
 [ext_resource type="Script" uid="uid://cyk0qikx4neho" path="res://ui/loading_screen/loading_screen.gd" id="1_loading_screen"]
 
-[node name="LoadingScreen" type="Control" unique_id=1831655117 node_paths=PackedStringArray("_cover")]
+[node name="LoadingScreen" type="CanvasLayer" unique_id=1831655117 node_paths=PackedStringArray("_cover")]
 process_mode = 3
-z_index = 100
+layer = 20
+script = ExtResource("1_loading_screen")
+_cover = NodePath("Content/Cover")
+
+[node name="Content" type="Control" parent="." unique_id=794412100]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_loading_screen")
-_cover = NodePath("Cover")
 
-[node name="Cover" type="Control" parent="." unique_id=1680305913]
+[node name="Cover" type="Control" parent="Content" unique_id=1680305913]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,7 +24,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Background" type="ColorRect" parent="Cover" unique_id=905417266]
+[node name="Background" type="ColorRect" parent="Content/Cover" unique_id=905417266]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,7 +34,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="LoadingLabel" type="Label" parent="Cover" unique_id=1203984152]
+[node name="LoadingLabel" type="Label" parent="Content/Cover" unique_id=1203984152]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

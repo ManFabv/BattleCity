@@ -7,21 +7,15 @@
 [ext_resource type="Resource" uid="uid://m5acdfkc6tgy" path="res://core/event_bus/events/on_menu_pressed.tres" id="6_on_menu_pressed"]
 [ext_resource type="Resource" uid="uid://c0np261be3asn" path="res://core/event_bus/events/on_quit_pressed.tres" id="7_on_quit_pressed"]
 
-[node name="PauseOverlay" type="Control" unique_id=2140862706 node_paths=PackedStringArray("_first_focused_button")]
+[node name="PauseOverlay" type="CanvasLayer" unique_id=2140862706 node_paths=PackedStringArray("_first_focused_button")]
 process_mode = 3
 editor_description = "Pause menu the SceneManager opens over a paused level. Always, so its buttons work while the tree is paused; it focuses its first button when it opens."
-z_index = 50
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layer = 10
 script = ExtResource("3_pause_overlay")
 _first_focused_button = NodePath("Root/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ResumeButton")
 
 [node name="Root" type="Control" parent="." unique_id=942171367]
-layout_mode = 1
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
