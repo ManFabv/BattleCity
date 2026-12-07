@@ -22,8 +22,8 @@ script = ExtResource("1_level_hud")
 _on_input_type_changed = ExtResource("2_pcy6y")
 _on_player_lives_changed = ExtResource("3_on_player_lives_changed")
 _on_enemies_remaining_changed = ExtResource("4_on_enemies_remaining_changed")
-_lives_label = NodePath("ContentContainer/HBoxContainer/LivesLabel")
-_enemies_label = NodePath("ContentContainer/HBoxContainer/EnemiesLabel")
+_lives_label = NodePath("ContentContainer/HBoxContainer/VBoxContainer/LivesLabel")
+_enemies_label = NodePath("ContentContainer/HBoxContainer/VBoxContainer/EnemiesLabel")
 _pause_button = NodePath("ContentContainer/HBoxContainer/PauseButton")
 
 [node name="ContentContainer" type="Control" parent="." unique_id=495632338]
@@ -42,12 +42,15 @@ grow_horizontal = 2
 mouse_filter = 2
 theme_override_constants/separation = 40
 
-[node name="LivesLabel" type="Label" parent="ContentContainer/HBoxContainer" unique_id=1222221531]
+[node name="VBoxContainer" type="VBoxContainer" parent="ContentContainer/HBoxContainer" unique_id=15335642]
+layout_mode = 2
+
+[node name="LivesLabel" type="Label" parent="ContentContainer/HBoxContainer/VBoxContainer" unique_id=1222221531]
 layout_mode = 2
 theme_override_font_sizes/font_size = 44
 text = "Vidas: 0"
 
-[node name="EnemiesLabel" type="Label" parent="ContentContainer/HBoxContainer" unique_id=374786033]
+[node name="EnemiesLabel" type="Label" parent="ContentContainer/HBoxContainer/VBoxContainer" unique_id=374786033]
 layout_mode = 2
 theme_override_font_sizes/font_size = 44
 text = "Enemigos: 0"
