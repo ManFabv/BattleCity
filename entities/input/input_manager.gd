@@ -42,6 +42,9 @@ func _ready() -> void:
 
 ## we get the input of the player to see what controller is the player using
 func _input(event: InputEvent) -> void:
+	# Ignore emulated mouse events so UI buttons can finish processing touch input.
+	if event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
 	# the raw event skips the InputMap deadzone, so an axis only counts past the threshold
 	var joypad_motion : InputEventJoypadMotion = event as InputEventJoypadMotion
 	# if it's mouse or keyboard used
