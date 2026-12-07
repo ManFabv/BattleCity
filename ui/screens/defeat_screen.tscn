@@ -29,42 +29,55 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1175954889]
 layout_mode = 2
+mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=1777253570]
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=508845459]
 layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 40
 
-[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=309272427]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=1777253570]
 layout_mode = 2
-theme_override_font_sizes/font_size = 64
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=309272427]
+layout_mode = 2
+theme_override_font_sizes/font_size = 88
 text = "DERROTA"
 horizontal_alignment = 1
 
-[node name="SubtitleLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1863828734]
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1863828734]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 34
 text = "Destruyeron tu base o te quedaste sin vidas"
 horizontal_alignment = 1
 
-[node name="Spacer" type="Control" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1495145576]
-custom_minimum_size = Vector2(0, 8)
+[node name="Spacer" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1495145576]
+custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
+mouse_filter = 2
 
-[node name="RetryButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=728298960]
-custom_minimum_size = Vector2(320, 52)
+[node name="RetryButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=728298960]
+custom_minimum_size = Vector2(480, 88)
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 42
 text = "Reintentar"
 script = ExtResource("1_event_button")
 _on_pressed = ExtResource("4_on_restart_pressed")
 _grabs_focus_on_ready = true
 
-[node name="MenuButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1806606040]
-custom_minimum_size = Vector2(320, 52)
+[node name="MenuButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1806606040]
+custom_minimum_size = Vector2(480, 88)
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 42
 text = "Menú"
 script = ExtResource("1_event_button")
 _on_pressed = ExtResource("5_on_menu_pressed")

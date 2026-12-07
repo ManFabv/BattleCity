@@ -18,7 +18,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_pause_overlay")
-_first_focused_button = NodePath("Root/CenterContainer/PanelContainer/VBoxContainer/ResumeButton")
+_first_focused_button = NodePath("Root/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ResumeButton")
 
 [node name="Root" type="Control" parent="." unique_id=942171367]
 layout_mode = 1
@@ -52,49 +52,58 @@ mouse_filter = 2
 layout_mode = 2
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Root/CenterContainer/PanelContainer" unique_id=179609243]
+[node name="MarginContainer" type="MarginContainer" parent="Root/CenterContainer/PanelContainer" unique_id=1563134223]
 layout_mode = 2
 mouse_filter = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 40
 
-[node name="TitleLabel" type="Label" parent="Root/CenterContainer/PanelContainer/VBoxContainer" unique_id=1121288370]
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/CenterContainer/PanelContainer/MarginContainer" unique_id=179609243]
 layout_mode = 2
-theme_override_font_sizes/font_size = 64
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="Root/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1121288370]
+layout_mode = 2
+theme_override_font_sizes/font_size = 88
 text = "PAUSA"
 horizontal_alignment = 1
 
-[node name="Spacer" type="Control" parent="Root/CenterContainer/PanelContainer/VBoxContainer" unique_id=1078968494]
-custom_minimum_size = Vector2(0, 8)
+[node name="Spacer" type="Control" parent="Root/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1078968494]
+custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="ResumeButton" type="Button" parent="Root/CenterContainer/PanelContainer/VBoxContainer" unique_id=166975410]
-custom_minimum_size = Vector2(320, 52)
+[node name="ResumeButton" type="Button" parent="Root/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=166975410]
+custom_minimum_size = Vector2(480, 88)
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 42
 text = "Continuar"
 script = ExtResource("1_event_button")
 _on_pressed = ExtResource("4_on_resume_pressed")
 
-[node name="RestartButton" type="Button" parent="Root/CenterContainer/PanelContainer/VBoxContainer" unique_id=1484633558]
-custom_minimum_size = Vector2(320, 52)
+[node name="RestartButton" type="Button" parent="Root/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1484633558]
+custom_minimum_size = Vector2(480, 88)
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 42
 text = "Reiniciar nivel"
 script = ExtResource("1_event_button")
 _on_pressed = ExtResource("5_on_restart_pressed")
 
-[node name="MenuButton" type="Button" parent="Root/CenterContainer/PanelContainer/VBoxContainer" unique_id=786384515]
-custom_minimum_size = Vector2(320, 52)
+[node name="MenuButton" type="Button" parent="Root/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=786384515]
+custom_minimum_size = Vector2(480, 88)
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 42
 text = "Menú"
 script = ExtResource("1_event_button")
 _on_pressed = ExtResource("6_on_menu_pressed")
 
-[node name="QuitButton" type="Button" parent="Root/CenterContainer/PanelContainer/VBoxContainer" unique_id=1676129291]
-custom_minimum_size = Vector2(320, 52)
+[node name="QuitButton" type="Button" parent="Root/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1676129291]
+custom_minimum_size = Vector2(480, 88)
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 42
 text = "Salir del juego"
 script = ExtResource("1_event_button")
 _on_pressed = ExtResource("7_on_quit_pressed")

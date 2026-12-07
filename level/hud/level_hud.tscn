@@ -7,79 +7,86 @@
 [ext_resource type="Resource" uid="uid://8x3f4f6c0ud4" path="res://core/event_bus/events/on_player_lives_changed.tres" id="3_on_player_lives_changed"]
 [ext_resource type="Resource" uid="uid://wnehlutj6tvm" path="res://core/event_bus/events/on_enemies_remaining_changed.tres" id="4_on_enemies_remaining_changed"]
 
-[node name="LevelHud" type="Control" unique_id=1680417393 node_paths=PackedStringArray("_lives_label", "_enemies_label", "_pause_button")]
-layout_mode = 3
+[node name="LevelHud" type="MarginContainer" unique_id=1680417393 node_paths=PackedStringArray("_lives_label", "_enemies_label", "_pause_button")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme_override_constants/margin_left = 120
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 120
+theme_override_constants/margin_bottom = 80
 script = ExtResource("1_level_hud")
 _on_input_type_changed = ExtResource("2_pcy6y")
 _on_player_lives_changed = ExtResource("3_on_player_lives_changed")
 _on_enemies_remaining_changed = ExtResource("4_on_enemies_remaining_changed")
-_lives_label = NodePath("MarginContainer/HBoxContainer/LivesLabel")
-_enemies_label = NodePath("MarginContainer/HBoxContainer/EnemiesLabel")
-_pause_button = NodePath("PauseButton")
+_lives_label = NodePath("ContentContainer/HBoxContainer/LivesLabel")
+_enemies_label = NodePath("ContentContainer/HBoxContainer/EnemiesLabel")
+_pause_button = NodePath("ContentContainer/HBoxContainer/PauseButton")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=495632338]
+[node name="ContentContainer" type="Control" parent="." unique_id=495632338]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ContentContainer" unique_id=1106177110]
+custom_minimum_size = Vector2(0, 88)
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 1.0
+offset_bottom = 88.0
 grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
+theme_override_constants/separation = 40
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1106177110]
+[node name="LivesLabel" type="Label" parent="ContentContainer/HBoxContainer" unique_id=1222221531]
 layout_mode = 2
-size_flags_vertical = 0
-mouse_filter = 2
-
-[node name="LivesLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1222221531]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 44
 text = "Vidas: 0"
 
-[node name="EnemiesLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=374786033]
+[node name="EnemiesLabel" type="Label" parent="ContentContainer/HBoxContainer" unique_id=374786033]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 44
 text = "Enemigos: 0"
 
-[node name="PauseButton" type="Button" parent="." unique_id=374786034]
-custom_minimum_size = Vector2(144, 64)
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -168.0
-offset_top = 16.0
-offset_right = -24.0
-offset_bottom = 80.0
-grow_horizontal = 0
+[node name="Spacer" type="Control" parent="ContentContainer/HBoxContainer" unique_id=680532931]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="PauseButton" type="Button" parent="ContentContainer/HBoxContainer" unique_id=374786034]
+custom_minimum_size = Vector2(200, 88)
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
 text = "Pausa"
 script = ExtResource("2_event_button")
 _on_pressed = ExtResource("3_on_pause_pressed")
 
-[node name="MoveVirtualJoystick" type="VirtualJoystick" parent="." unique_id=256488886]
+[node name="MoveVirtualJoystick" type="VirtualJoystick" parent="ContentContainer" unique_id=256488886]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = -324.0
-offset_right = 324.0
-offset_bottom = -24.0
+offset_left = 48.0
+offset_top = -352.0
+offset_right = 448.0
+offset_bottom = -32.0
 grow_vertical = 0
 joystick_mode = 1
+joystick_size = 170.0
+tip_size = 85.0
+clampzone_ratio = 1.7
+initial_offset_ratio = Vector2(0.15, 0.8)
 action_left = &"move_left_p1"
 action_right = &"move_right_p1"
 action_up = &"move_up_p1"
 action_down = &"move_down_p1"
 
-[node name="AimVirtualJoystick" type="VirtualJoystick" parent="." unique_id=2111926639]
+[node name="AimVirtualJoystick" type="VirtualJoystick" parent="ContentContainer" unique_id=2111926639]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 3
@@ -87,13 +94,17 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -324.0
-offset_top = -324.0
-offset_right = -24.0
-offset_bottom = -24.0
+offset_left = -448.0
+offset_top = -352.0
+offset_right = -48.0
+offset_bottom = -32.0
 grow_horizontal = 0
 grow_vertical = 0
 joystick_mode = 1
+joystick_size = 170.0
+tip_size = 85.0
+clampzone_ratio = 1.7
+initial_offset_ratio = Vector2(0.85, 0.8)
 action_left = &"look_left_p1"
 action_right = &"look_right_p1"
 action_up = &"look_up_p1"
