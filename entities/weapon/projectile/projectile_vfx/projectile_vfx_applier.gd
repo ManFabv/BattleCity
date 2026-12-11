@@ -6,16 +6,14 @@ class_name ProjectileVfxApplier
 @export var _on_camera_shaked : BaseEvent
 
 @export_group("References")
-## hurt area reference
+## projectile hurt area reference
 @export var hurt_area : Hurt
 
 @export_group("Config")
 ## how much trauma to apply to the camera when this projectile hits something
-@export_range(0.0, 1.0) var trauma : float = 0.1:
-	get:
-		return trauma
+@export_range(0.0, 1.0) var player_camera_trauma : float = 0.5:
 	set(new_value):
-		trauma = clampf(new_value, 0.0, 1.0)
+		player_camera_trauma = clampf(new_value, 0.0, 1.0)
 
 
 func _ready() -> void:
@@ -24,4 +22,4 @@ func _ready() -> void:
 
 
 func _apply_vfx() -> void:
-	_on_camera_shaked.emit(trauma)
+	_on_camera_shaked.emit(player_camera_trauma)
