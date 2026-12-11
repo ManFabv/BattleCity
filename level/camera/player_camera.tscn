@@ -1,7 +1,18 @@
 [gd_scene format=3 uid="uid://bag6b0v4b3kl"]
 
+[ext_resource type="Script" uid="uid://dhsuefeirltqe" path="res://core/camera/camera_shake.gd" id="1_a3w5r"]
+[ext_resource type="Resource" uid="uid://jo2r2i8ett7v" path="res://core/event_bus/events/on_camera_shaked.tres" id="2_w25un"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_w25un"]
+
 [node name="PlayerCamera" type="Camera3D" unique_id=344513952]
 top_level = true
 projection = 1
 size = 18.0
 far = 1000.0
+
+[node name="CameraShake" type="Node" parent="." unique_id=1885534389 node_paths=PackedStringArray("camera")]
+script = ExtResource("1_a3w5r")
+_on_camera_shaked = ExtResource("2_w25un")
+camera = NodePath("..")
+noise = SubResource("FastNoiseLite_w25un")

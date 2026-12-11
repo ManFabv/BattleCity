@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d0blqhebxt4oj"]
+
+[ext_resource type="Script" uid="uid://ccqtxb6spy8tn" path="res://entities/weapon/projectile/projectile_vfx/projectile_vfx_applier.gd" id="1_8sfpr"]
+
+[node name="projectile_vfx_applier" type="Node" unique_id=1911966380]
+script = ExtResource("1_8sfpr")

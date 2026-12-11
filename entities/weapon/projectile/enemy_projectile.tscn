@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://2of378jao2eh"]
 
 [ext_resource type="PackedScene" uid="uid://7qiygjcjgvkl" path="res://entities/weapon/projectile/projectile.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://d0blqhebxt4oj" path="res://entities/weapon/projectile/projectile_vfx/projectile_vfx_applier.tscn" id="2_jlisi"]
+[ext_resource type="Resource" uid="uid://jo2r2i8ett7v" path="res://core/event_bus/events/on_camera_shaked.tres" id="3_wbjc1"]
 
 [node name="EnemyProjectile" unique_id=1840560226 instance=ExtResource("1_base")]
 editor_description = ""
@@ -9,3 +11,7 @@ collision_mask = 17
 
 [node name="Hurt" parent="." index="3" unique_id=868547820]
 collision_mask = 8
+
+[node name="projectile_vfx_applier" parent="." index="4" unique_id=1911966380 node_paths=PackedStringArray("hurt_area") instance=ExtResource("2_jlisi")]
+_on_camera_shaked = ExtResource("3_wbjc1")
+hurt_area = NodePath("../Hurt")
